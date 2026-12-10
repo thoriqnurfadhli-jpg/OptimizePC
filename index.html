@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Nova Optimizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<header class="titlebar">
+  <div class="brand"><span class="logo">⚡</span> Nova Optimizer <span class="badge">AI</span></div>
+  <div class="wc">
+    <button id="bFs" title="Fullscreen (F11)">⛶</button>
+    <button id="bMin" title="Minimize">–</button>
+    <button id="bMax" title="Maximize">▢</button>
+    <button id="bClose" class="x" title="Close">✕</button>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="side">
+    <button class="nav active" data-tab="dash">📊 Dashboard</button>
+    <button class="nav" data-tab="opt">🚀 Optimize</button>
+    <button class="nav" data-tab="proc">🧠 Processes</button>
+    <div class="side-foot glass">
+      <div class="small">Uptime</div><div id="uptime" class="big-sm">–</div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="tab-dash" class="tab active">
+      <div class="hero glass">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" class="ring big"><defs><linearGradient id="gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <circle cx="60" cy="60" r="52" class="rt"/><circle id="rHealth" cx="60" cy="60" r="52" class="rf" stroke="url(#gH)"/></svg>
+          <div class="ring-text"><b id="health">--</b><span>Health</span></div>
+        </div>
+        <div class="hero-text">
+          <h1>Supercharge your PC with <span class="grad">AI-powered</span> optimization ✨</h1>
+          <p id="healthMsg">Menganalisis sistem kamu…</p>
+          <div class="chips"><span id="cCpu" class="chip">CPU</span><span id="cGpu" class="chip">GPU</span><span id="cOs" class="chip">OS</span></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card glass"><div class="ch"><span>🔥 CPU Usage</span><i id="cpuSpeed" class="small"></i></div><div class="val"><b id="vCpu">0</b>%</div><canvas id="sCpu"></canvas></div>
+        <div class="card glass"><div class="ch"><span>🧩 Memory</span><i id="memDet" class="small"></i></div><div class="val"><b id="vMem">0</b>%</div><canvas id="sMem"></canvas></div>
+        <div class="card glass"><div class="ch"><span>🎮 GPU</span><i id="gpuDet" class="small"></i></div><div class="val"><b id="vGpu">–</b><u id="uGpu">%</u></div><canvas id="sGpu"></canvas></div>
+        <div class="card glass"><div class="ch"><span>🌡️ CPU Temp</span><i id="tempDet" class="small"></i></div><div class="val"><b id="vTemp">–</b><u id="uTemp">°C</u></div><canvas id="sTemp"></canvas></div>
+        <div class="card glass wide"><div class="ch"><span>🌐 Network</span><i class="small">↓ download · ↑ upload</i></div>
+          <div class="val sm"><b id="vRx">0</b> ↓ &nbsp; <b id="vTx">0</b> ↑</div><canvas id="sNet"></canvas></div>
+        <div class="card glass wide"><div class="ch"><span>💾 Storage</span></div><div id="disks"></div></div>
+      </div>
+      <div class="card glass cores-card"><div class="ch"><span>⚙️ CPU Cores</span></div><div id="cores" class="cores"></div></div>
+    </section>
+
+    <!-- OPTIMIZE -->
+    <section id="tab-opt" class="tab">
+      <h2 class="title">One-click <span class="grad">optimization</span> 🚀</h2>
+      <div class="grid actions">
+        <div class="card glass"><h3>🧹 Clean Temp Files</h3><p>Hapus file sementara user & Windows untuk membebaskan ruang.</p><button class="btn" data-a="temp">Run</button></div>
+        <div class="card glass"><h3>🗑️ Empty Recycle Bin</h3><p>Kosongkan Recycle Bin semua drive.</p><button class="btn" data-a="recycle">Run</button></div>
+        <div class="card glass"><h3>🌐 Flush DNS</h3><p>Bersihkan DNS cache untuk memperbaiki masalah koneksi.</p><button class="btn" data-a="dns">Run</button></div>
+        <div class="card glass"><h3>⚡ High Performance</h3><p>Aktifkan power plan High Performance.</p><button class="btn" data-a="power">Enable</button></div>
+        <div class="card glass"><h3>🚦 Startup Apps</h3><p>Kelola aplikasi yang berjalan saat Windows menyala.</p><button class="btn" data-a="startup">Open</button></div>
+        <div class="card glass"><h3>📦 Storage Sense</h3><p>Buka pembersih penyimpanan bawaan Windows.</p><button class="btn" data-a="storage">Open</button></div>
+      </div>
+      <div class="card glass log"><div class="ch"><span>📜 Activity log</span></div><div id="log"><div class="small">Belum ada aktivitas.</div></div></div>
+    </section>
+
+    <!-- PROCESSES -->
+    <section id="tab-proc" class="tab">
+      <h2 class="title">Top <span class="grad">processes</span> 🧠</h2>
+      <div class="card glass"><table><thead><tr><th>Name</th><th>PID</th><th>CPU</th><th>Memory</th><th></th></tr></thead><tbody id="procBody"></tbody></table></div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
